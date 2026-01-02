@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" href="train.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind Fonts Overview</title>
+  <link href="./dist/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/flexboxes.css">
+  <link rel="stylesheet" href="assets/nav.css">
+  <link rel="stylesheet" href="assets/typography.css">
+  <script src="assets/nav.js" defer></script>
+</head>
+
+<body>
+  <script>
+    document.addEventListener("mousemove", function (e) {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      document.body.style.background = `
+        radial-gradient(
+            circle at ${x}px ${y}px,
+            #64002D,
+            #9E788F
+        )
+    `;
+    });
+  </script>
+
+  <nav class="top-nav" aria-label="Hoofd navigatie">
+    <div class="container">
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        ☰
+      </button>
+      <div class="nav-header">
+        <span class="site-title">2025-2026 Projectdocumentatie</span>
+        <div class="site-subtitle">Keira Mermans 1GDM1</div>
+      </div>
+      <ul>
+        <li><a href="index.html" data-tooltip="Introductie">Home</a></li>
+        <li><a href="week1.html" data-tooltip="LowFi schetsen">Week 1</a></li>
+        <li><a href="week2.html" data-tooltip="Les weggevallen">Week 2</a></li>
+        <li><a href="week3.html" data-tooltip="MidFi & HighFi schetsen">Week 3</a></li>
+        <li><a href="week4.html" data-tooltip="Begin HTML & CSS">Week 4</a></li>
+        <li><a href="week5.html" data-tooltip="Afwerken treinschermen">Week 5</a></li>
+        <li><a href="week6.html" data-tooltip="Eerste projectdocumentatie">Week 6</a></li>
+        <li><a href="week7.html" data-tooltip="Theorie examens">Week 7</a></li>
+        <li><a href="week8.html" data-tooltip="Begin Tailwind">Week 8</a></li>
+        <li><a href="week9.html" data-tooltip="Begin telefoonschermen">Week 9</a></li>
+        <li><a href="week10.html" data-tooltip="verderwerken Tailwind">Week 10</a></li>
+        <li><a href="week11.html" data-tooltip="verderwerken telefoonschermen">Week 11</a></li>
+        <li><a href="week12.html" data-tooltip="Afwerken Tailwind">Week 12</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>Week 1</h1>
+    <p>In de eerste week, kregen we <strong>uitleg over het vak en de opdracht</strong> waar we aan moesten beginnen. We
+      moesten
+      Low-fidelity schetsen maken, dit kon op papier of in Figma.</p>
+    <h2>Wat heb ik gedaan?</h2>
+    <p>Ik koos er bewust voor om eerst <strong>op papier te werken</strong>, omdat ik het nogal spannend vond om direct
+      Figma te
+      gebruiken. De tool was voor mij nog <strong>volledig nieuw</strong> en ik merkte dat ik eerst wat zekerheid wilde
+      opbouwen voordat
+      ik digitaal aan de slag ging. Door te schetsen kon ik snel ideeën uitproberen, aanpassen en wegstrepen zonder dat
+      het meteen “perfect” hoefde te zijn. Deze stap hielp me om mijn concepten helder te krijgen en gaf me meer
+      vertrouwen om later wel met Figma te beginnen. </p>
+    <div class="iframe-section">
+      <button class="iframe-btn" onclick="openModal()">
+        Toon low-fidelity schetsen
+      </button>
+
+      <div id="image1" class="iframe-wrapper">
+        <img src="images/2526_PRTT_KeiraMermans_LowFi Prototypes.jpg" width="300" alt="Low-fidelity prototypes">
+      </div>
+    </div>
+    <footer class="site-footer">
+      <p>© 2025-2026 Keira Mermans
+        <a href="https://github.com/keiramermans/ProjectdocsTailwindKeiraMermans" target="_blank"
+          rel="noopener noreferrer">
+          Bekijk de code op GitHub
+        </a>
+      </p>
+    </footer>
+    <script>
+      function toggleImage(id) {
+        const wrapper = document.getElementById(id);
+        wrapper.classList.toggle("show");
+      }
+    </script>
+
+    <script>
+      const navLinks = document.querySelectorAll(".top-nav ul li a");
+
+      navLinks.forEach(link => {
+        link.addEventListener("mousemove", e => {
+          const rect = link.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          link.style.setProperty("--x", `${x}px`);
+          link.style.setProperty("--y", `${y}px`);
+        });
+
+        link.addEventListener("mouseenter", () => {
+          link.classList.add("hovering");
+        });
+
+        link.addEventListener("mouseleave", () => {
+          link.classList.remove("hovering");
+        });
+      });
+    </script>
+    <script>
+      function openModal() {
+        document.getElementById("image-modal").classList.add("show");
+      }
+
+      function closeModal(e) {
+        if (
+          e.target.classList.contains("image-modal") ||
+          e.target.classList.contains("modal-close")
+        ) {
+          document.getElementById("image-modal").classList.remove("show");
+        }
+      }
+    </script>
+
+    <div id="image-modal" class="image-modal" onclick="closeModal(event)">
+      <button class="modal-close" aria-label="Sluiten">×</button>
+
+      <img id="modal-image" src="images/2526_PRTT_KeiraMermans_LowFi Prototypes.jpg" alt="Low-fidelity prototypes">
+    </div>
+    <script>
+      const iframeButtons = document.querySelectorAll(".iframe-btn");
+
+      iframeButtons.forEach(button => {
+        button.addEventListener("mousemove", e => {
+          const rect = button.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          button.style.setProperty("--x", `${x}px`);
+          button.style.setProperty("--y", `${y}px`);
+        });
+
+        button.addEventListener("mouseenter", () => {
+          button.classList.add("hovering");
+        });
+
+        button.addEventListener("mouseleave", () => {
+          button.classList.remove("hovering");
+        });
+      });
+    </script>
+
+</body>
+
+</html>

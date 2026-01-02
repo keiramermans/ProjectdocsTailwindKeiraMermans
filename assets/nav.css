@@ -1,0 +1,178 @@
+/* =========================
+   NAV LAYERING (belangrijk)
+   ========================= */
+:root{
+  --nav-z: 1000;
+  --tooltip-z: 1100;
+  --separator-z: 900;
+}
+
+/* =========================
+   TOP NAV (HEADER + NAV)
+   ========================= */
+.top-nav {
+  font-family: 'Alata', sans-serif;
+  background: transparent;
+  padding-top: 1.2rem;
+  padding-bottom: 0.4rem;
+  min-height: 2rem;
+  box-shadow: none;
+
+  position: relative;
+  z-index: var(--nav-z);
+}
+
+/* site title + subtitle */
+.top-nav .site-title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2rem 0 0.15rem;
+}
+.top-nav .site-subtitle {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+/* =========================
+   NAV LIST (FIXED, LINKS)
+   ========================= */
+.top-nav ul {
+  position: fixed;
+  top: 2.25rem;
+  left: 2rem;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+
+  z-index: var(--nav-z);
+}
+
+/* Separator: beter als eigen fixed element via ::before op nav */
+.top-nav::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 10.5rem;
+  width: 2px;
+  height: 100vh;
+  background: rgba(255,255,255,0.18);
+  filter: blur(3px);
+  z-index: var(--separator-z);
+  pointer-events: none;
+}
+
+/* =========================
+   NAV LINKS
+   ========================= */
+.top-nav ul li { margin: 0; }
+
+.top-nav ul li a {
+  position: relative;
+  display: inline-block;
+
+  padding: 12px 22px;
+  line-height: 1.05;
+
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  background: none;
+  border: none;
+  outline: none;
+
+  z-index: 1;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* =========================
+   HOVER EFFECT (ROZE CIRKEL)
+   ========================= */
+.top-nav ul li a::before {
+  content: "";
+  position: absolute;
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  transform: translate(-50%, -50%);
+
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  opacity: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(circle,
+    rgba(232, 0, 103, 0.8) 0%,
+    rgba(232, 0, 103, 0.35) 35%,
+    rgba(232, 0, 103, 0.1) 65%,
+    transparent 100%
+  );
+
+  filter: blur(12px);
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+.top-nav ul li a.hovering {
+  transform: scale(1.15);
+  color: #000;
+}
+
+.top-nav ul li a.hovering::before {
+  width: 160px;
+  height: 160px;
+  opacity: 1;
+}
+
+/* =========================
+   TOOLTIP
+   ========================= */
+nav a { position: relative; }
+
+nav a::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 105%;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+  z-index: var(--tooltip-z);
+}
+
+nav a:hover::after { opacity: 1; }
+
+.global-tooltip {
+  white-space: normal;
+  text-align: center;
+}
+
+/* =========================
+   CONTENT OFFSET
+   ========================= */
+.top-nav + .container { margin-top: 2rem; }
+
+@media (max-width: 600px) {
+  .top-nav + .container { margin-top: 1rem; }
+}

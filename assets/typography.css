@@ -1,0 +1,16 @@
+p{
+    margin-top: .5em;
+}
+h1{ 
+    font-size: 3em;
+    font-weight: extrabold;
+}
+h2{ 
+    font-size: 1.3em;
+    font-weight: bold;
+    opacity: 1; 
+    color: white;
+}
+p {
+    margin-bottom: 2rem;
+}

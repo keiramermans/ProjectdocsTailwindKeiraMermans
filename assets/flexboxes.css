@@ -1,0 +1,14 @@
+.two-columns {
+    display: flex;
+    gap: 20px; /* spacing between columns */
+}
+
+.column {
+    flex: 1; /* each column takes equal space */
+    flex: 2; 
+    flex: 3; 
+}
+iframe {
+  width: 800px;
+  height: 450px;
+}
